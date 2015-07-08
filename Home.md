@@ -1,1 +1,1 @@
-Welcome to the snippets wiki!
+Dumping ground for code snippets which I've written and will probably use again.
