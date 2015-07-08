@@ -145,3 +145,35 @@
             public HttpStatusCode StatusCode { get; private set; }
         }
     }
+
+## Example usage
+
+    using System;
+    using System.Threading.Tasks;
+    using log4net;
+    using Newtonsoft.Json;
+
+    namespace HttpClients
+    {
+        public class PersonClient : RestClient, IPersonClient
+        {
+            public PersonClient(string uri, ILog logger)
+                : base(uri, logger)
+            {
+            }
+
+            public async Task<CreatePersonResponse> CreatePersonAsync(CreatePersonRequest createPersonRequest)
+            {
+                string url = String.Format("{0}/people", BaseUri);
+                string json = await PostAsync(new Uri(url), createPersonRequest);
+                return JsonConvert.DeserializeObject<CreatePersonResponse>(json);
+            }
+
+            public async Task<SimplePersonResponse> GetPersonAsync(int personId)
+            {
+                string url = String.Format("{0}/people/{1}", BaseUri, personId);
+                string json = await GetAsync(new Uri(url));
+                return JsonConvert.DeserializeObject<SimplePersonResponse>(json);
+            }
+        }
+    }
