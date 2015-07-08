@@ -129,7 +129,7 @@
     using System;
     using System.Net;
     
-    namespace Http.Utility
+    namespace HttpUtility
     {
         public class RestClientException : Exception
         {
