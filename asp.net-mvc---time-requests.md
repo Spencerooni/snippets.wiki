@@ -1,5 +1,3 @@
-#asp.net mvc - time requests
-
 ## TimerModule.cs
 
     using System.Diagnostics;
